@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kanban Board</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  
+  <header class="header">
+    <h1>My Kanban Board</h1>
+
+    <form class="add-form">
+      <input type="text" placeholder="Task title">
+      <select>
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+      </select>
+      <button type="button">Add task</button>
+    </form>
+  </header>
+
+  <main class="board">
+
+    <section class="column">
+      <h2 class="column-title">To Do (2)</h2>
+
+      <article class="task-card">
+        <h3 class="task-title">Design login page</h3>
+        <span class="priority priority-high">High</span>
+        <p class="due-date">Due: 25 Dec</p>
+      </article>
+
+      <article class="task-card">
+        <h3 class="task-title">Write project proposal</h3>
+        <span class="priority priority-medium">Medium</span>
+        <p class="due-date">Due: 28 Dec</p>
+      </article>
+    </section>
+
+    <section class="column">
+      <h2 class="column-title">In Progress (2)</h2>
+
+      <article class="task-card">
+        <h3 class="task-title">Build navbar</h3>
+        <span class="priority priority-medium">Medium</span>
+        <p class="due-date">Due: 24 Dec</p>
+      </article>
+
+      <article class="task-card">
+        <h3 class="task-title">Fix footer spacing</h3>
+        <span class="priority priority-low">Low</span>
+        <p class="due-date">Due: 26 Dec</p>
+      </article>
+    </section>
+
+    <section class="column">
+      <h2 class="column-title">Done (2)</h2>
+
+      <article class="task-card">
+        <h3 class="task-title">Set up Git repo</h3>
+        <span class="priority priority-low">Low</span>
+        <p class="due-date">Due: 20 Dec</p>
+      </article>
+
+      <article class="task-card">
+        <h3 class="task-title">Choose colour theme</h3>
+        <span class="priority priority-high">High</span>
+        <p class="due-date">Due: 21 Dec</p>
+      </article>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

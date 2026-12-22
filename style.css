@@ -1,0 +1,106 @@
+/* Colours stored as variables so we can reuse them */
+:root {
+  --low: #2e9e5b;
+  --medium: #e0a100;
+  --high: #d63c3c;
+  --page-bg: #f3f4f6;
+  --column-bg: #e5e7eb;
+  --card-bg: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--page-bg);
+}
+
+/* ---------- Header ---------- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: #1f2937;
+  color: white;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.add-form {
+  display: flex;
+  gap: 8px;
+}
+
+.add-form input,
+.add-form select,
+.add-form button {
+  padding: 8px;
+  font-size: 14px;
+}
+
+/* ---------- Board: 3 columns side by side ---------- */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 24px;
+}
+
+.column {
+  background: var(--column-bg);
+  padding: 12px;
+  border-radius: 8px;
+  min-height: 300px; /* empty column still looks like a drop area */
+}
+
+.column-title {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+/* ---------- Task card (one set of rules for all cards) ---------- */
+.task-card {
+  background: var(--card-bg);
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.task-title {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.due-date {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* ---------- Priority labels ---------- */
+.priority {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  color: white;
+}
+
+.priority-low    { background: var(--low); }
+.priority-medium { background: var(--medium); }
+.priority-high   { background: var(--high); }
+
+/* ---------- Stretch goal: stack columns on small screens ---------- */
+@media (max-width: 700px) {
+  .board {
+    grid-template-columns: 1fr;
+  }
+}
