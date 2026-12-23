@@ -1,3 +1,4 @@
+/* Colours stored as variables so we can reuse them */
 :root {
   --low: #2e9e5b;
   --medium: #e0a100;
@@ -102,4 +103,17 @@ body {
   .board {
     grid-template-columns: 1fr;
   }
+}
+
+/* ---------- Week 2: buttons on each card ---------- */
+.card-buttons {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.card-buttons button {
+  padding: 4px 8px;
+  font-size: 13px;
+  cursor: pointer;
 }
