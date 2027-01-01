@@ -4,7 +4,7 @@ A simple Kanban board built with HTML, CSS and JavaScript as part of my SkillMe 
 
 Live demo: https://utkarshaga-098.github.io/KanbanBoard/
 
-![Screenshot of the board](screenshot.png)
+
 
 ## Features
 
