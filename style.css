@@ -140,3 +140,54 @@ body {
   font-size: 14px;
   color: #374151;
 }
+
+/* Week 4: drag and drop, focus styles, phone layout */
+.task-card {
+  cursor: grab;
+}
+
+/* column lights up while a card is dragged over it */
+.column.drag-over {
+  background: #d1d5db;
+  outline: 2px dashed #6b7280;
+}
+
+/* so keyboard users can see where they are */
+button:focus,
+input:focus,
+select:focus {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.header,
+.toolbar {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 700px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .add-form {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .add-form input,
+  .toolbar input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .board {
+    padding: 12px;
+  }
+
+  .toolbar {
+    padding: 12px 12px 0;
+  }
+}

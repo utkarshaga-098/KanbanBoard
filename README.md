@@ -4,18 +4,19 @@ A simple Kanban board built with HTML, CSS and JavaScript as part of my SkillMe 
 
 Live demo: https://utkarshaga-098.github.io/KanbanBoard/
 
-## What it does
+![Screenshot of the board](screenshot.png)
 
-- Add a task with a title and a priority (Low, Medium or High). New tasks go into To Do.
-- Empty titles are ignored.
-- Move a task left or right between To Do, In Progress and Done.
-- Delete a task. The browser asks for confirmation first.
+## Features
+
+- Add a task with a title and a priority (Low, Medium or High). New tasks go into To Do. Empty titles are ignored.
+- Drag a card with the mouse and drop it in another column. The column lights up while you drag over it.
+- Move a task with the arrow buttons too, so the board works with only a keyboard.
+- Delete a task (the browser asks first).
 - Tasks are saved in the browser, so they are still there after a refresh.
-- "Import sample tasks" gets 5 tasks from a public API (JSONPlaceholder). Finished ones go to Done, the rest to To Do.
-- A message shows "Importing..." while loading, and an error message if the import fails.
-- A search box filters the cards by title as you type. Clearing it shows all cards again.
-- The task count in each column heading matches the cards you can see.
-- On screens narrower than 700px the columns stack vertically.
+- "Import sample tasks" gets 5 tasks from a public API (JSONPlaceholder), with a loading message and an error message.
+- A search box filters the cards by title as you type.
+- Column counts always match the visible cards.
+- Works on a phone-sized screen (checked at 375px). The columns stack and the header wraps.
 
 ## How to run it
 
@@ -24,32 +25,32 @@ Live demo: https://utkarshaga-098.github.io/KanbanBoard/
 
 ## Files
 
-- `index.html` - page structure (the cards are added by JavaScript)
+- `index.html` - page structure
 - `style.css` - layout and styling
 - `script.js` - the task data and all the behaviour
 
 ## How it works
 
-All tasks are stored in one `tasks` array in `script.js`. A `render()` function clears the three columns and draws a card for every task that matches the search text. Every change updates the array, calls `saveTasks()` and then calls `render()` again.
+All tasks are in one `tasks` array in `script.js`. `render()` redraws the three columns from that array. Every change (add, move, delete, drag, import) updates the array, saves it to `localStorage` and calls `render()` again.
 
-`saveTasks()` turns the array into text with `JSON.stringify` and stores it in `localStorage`. When the page loads, `loadTasks()` reads it back with `JSON.parse`. If nothing is saved yet, the board starts empty.
+For drag and drop, each card has `draggable="true"`. On `dragstart` the task id is stored, the columns allow dropping in `dragover`, and on `drop` the task's status is changed to the column it landed in.
 
-The import uses `fetch` with `async` / `await`. A `try` / `catch` block shows an error message if the request fails.
-
-The buttons on the cards are created by JavaScript, so there is one click listener on the whole board (event delegation).
+Native drag and drop doesn't work on most phones, so the arrow buttons are still there for touch and keyboard users.
 
 ## Progress
 
 - Week 1: static layout with HTML and CSS Grid.
 - Week 2: add, move and delete tasks with JavaScript.
-- Week 3: saving with localStorage, importing from an API, and search.
+- Week 3: localStorage, API import and search.
+- Week 4: drag and drop, keyboard focus styles, phone layout and deployment.
 
 ## Known limits
 
 - Clicking the import button twice adds the same 5 tasks again.
 - New tasks have no due date yet.
+- Priority can't be changed after a task is added.
 
 ## Next
 
-- Let the user pick a due date.
-- Add a priority filter and a "Clear board" button.
+- Due dates, with a warning colour when one has passed.
+- A progress bar showing how many tasks are Done.

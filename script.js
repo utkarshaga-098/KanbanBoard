@@ -1,7 +1,7 @@
-// The order of the columns. Moving a task = changing its position in this list.
+// column names in order, moving a task just means going one step left or right
 const statuses = ['todo', 'doing', 'done'];
 
-// Get the elements we need from the page
+// grabbing stuff from the page
 const form = document.getElementById('add-form');
 const titleInput = document.getElementById('title-input');
 const prioritySelect = document.getElementById('priority-select');
@@ -9,15 +9,14 @@ const searchInput = document.getElementById('search-input');
 const importButton = document.getElementById('import-button');
 const message = document.getElementById('message');
 const board = document.getElementById('board');
+const columns = document.querySelectorAll('.column');
 
-// ---------- Saving and loading ----------
-
-// Save the tasks array in the browser (localStorage only stores text)
+// save tasks in the browser (localStorage only takes text so we use JSON)
 function saveTasks() {
   localStorage.setItem('tasks', JSON.stringify(tasks));
 }
 
-// Read the saved tasks. If nothing is saved, start with an empty array.
+// get saved tasks back, empty list if there is nothing saved
 function loadTasks() {
   const saved = localStorage.getItem('tasks');
   if (saved === null) {
@@ -26,37 +25,36 @@ function loadTasks() {
   try {
     return JSON.parse(saved);
   } catch (error) {
-    return []; // saved data was broken, so start fresh
+    return []; // saved data was broken, just start again
   }
 }
 
-// All our data lives here. The page is always drawn from this array.
+// all the tasks live in this array, the board is drawn from it
 let tasks = loadTasks();
 
-// What the user typed in the search box
+// whatever is typed in the search box
 let searchText = '';
 
-// ---------- Drawing the board ----------
-
+// draws the whole board again
 function render() {
   for (const status of statuses) {
     const list = document.getElementById('list-' + status);
     const count = document.getElementById('count-' + status);
 
-    // 1. clear the column
     list.innerHTML = '';
 
-    // 2. get the tasks of this column that match the search text
+    // only tasks for this column that match the search
     const columnTasks = tasks.filter(function (task) {
       const inThisColumn = task.status === status;
       const matchesSearch = task.title.toLowerCase().includes(searchText.toLowerCase());
       return inThisColumn && matchesSearch;
     });
 
-    // 3. add one card for each task
     for (const task of columnTasks) {
       const card = document.createElement('article');
       card.className = 'task-card';
+      card.draggable = true;          // lets us drag the card with the mouse
+      card.dataset.id = task.id;      // so we know which task is being dragged
       card.innerHTML =
         '<h3 class="task-title"></h3>' +
         '<span class="priority priority-' + task.priority.toLowerCase() + '">' + task.priority + '</span>' +
@@ -67,25 +65,23 @@ function render() {
           '<button data-id="' + task.id + '" data-action="delete">Delete</button>' +
         '</div>';
 
-      // textContent keeps the title as plain text (safe if someone types HTML)
+      // textContent so typed html shows as plain text
       card.querySelector('.task-title').textContent = task.title;
 
       list.appendChild(card);
     }
 
-    // 4. update the number in the column heading
     count.textContent = columnTasks.length;
   }
 }
 
-// ---------- Add a task ----------
-
+// add a task
 form.addEventListener('submit', function (event) {
-  event.preventDefault(); // stop the page from reloading
+  event.preventDefault();
 
   const title = titleInput.value.trim();
   if (title === '') {
-    return; // ignore empty titles
+    return;
   }
 
   tasks.push({
@@ -101,12 +97,11 @@ form.addEventListener('submit', function (event) {
   render();
 });
 
-// ---------- Move and delete (one listener for the whole board) ----------
-
+// move and delete buttons (one listener on the board because the buttons get redrawn)
 board.addEventListener('click', function (event) {
   const action = event.target.dataset.action;
   if (!action) {
-    return; // the click was not on one of our buttons
+    return;
   }
 
   const id = Number(event.target.dataset.id);
@@ -134,16 +129,54 @@ board.addEventListener('click', function (event) {
   render();
 });
 
-// ---------- Search ----------
+// ---------- drag and drop ----------
 
-// Runs every time the user types. It only changes what is shown, not the saved data.
+// when a card starts moving, remember its id
+board.addEventListener('dragstart', function (event) {
+  if (event.target.classList.contains('task-card')) {
+    event.dataTransfer.setData('text/plain', event.target.dataset.id);
+  }
+});
+
+for (const column of columns) {
+  // without preventDefault here the drop never happens
+  column.addEventListener('dragover', function (event) {
+    event.preventDefault();
+    column.classList.add('drag-over');
+  });
+
+  // only remove the highlight when the mouse really leaves the column,
+  // not when it moves over a card inside it
+  column.addEventListener('dragleave', function (event) {
+    if (!column.contains(event.relatedTarget)) {
+      column.classList.remove('drag-over');
+    }
+  });
+
+  column.addEventListener('drop', function (event) {
+    event.preventDefault();
+    column.classList.remove('drag-over');
+
+    const id = Number(event.dataTransfer.getData('text/plain'));
+    const task = tasks.find(function (t) {
+      return t.id === id;
+    });
+
+    if (task) {
+      task.status = column.dataset.status;
+      saveTasks();
+      render();
+    }
+  });
+}
+
+// search, only changes what we see, not the saved data
 searchInput.addEventListener('input', function () {
   searchText = searchInput.value;
   render();
 });
 
-// ---------- Import sample tasks from a public API ----------
-
+// import 5 sample tasks from the api
 async function importTasks() {
   message.textContent = 'Importing...';
 
@@ -151,15 +184,14 @@ async function importTasks() {
     const response = await fetch('https://jsonplaceholder.typicode.com/todos?_limit=5');
 
     if (!response.ok) {
-      throw new Error('Bad response'); // jump to catch
+      throw new Error('Bad response');
     }
 
     const data = await response.json();
 
-    // Turn each API item into our own task shape
     for (const item of data) {
       tasks.push({
-        id: Date.now() + item.id, // + item.id keeps every id different
+        id: Date.now() + item.id, // adding item.id so every id is different
         title: item.title,
         priority: 'Medium',
         status: item.completed ? 'done' : 'todo',
@@ -177,5 +209,5 @@ async function importTasks() {
 
 importButton.addEventListener('click', importTasks);
 
-// Draw the board once when the page loads
+// first draw when the page opens
 render();
